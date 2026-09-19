@@ -103,6 +103,9 @@ class HttpfulClient implements HttpClientInterface
      */
     protected function addOptionsToRequest(Request $request, $options)
     {
+        // enforce TLS certificate verification (httpful defaults strict_ssl=false via its request template)
+        $request->withStrictSSL();
+
         // add extra curl options
         if (is_array($options) && isset($options['curlOptions'])) {
             foreach ($options['curlOptions'] as $option => $value) {
